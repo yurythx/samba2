@@ -14,6 +14,9 @@ services:
     volumes:
       - /mnt/dados:/mnt/dados
     command:
-      # Compartilhamento SKYNET com permissão para ambos
-      - -s "SKYNET;/mnt/dados;yes;no;yes;suporte,comunicacao;suporte,comunicacao;no"
-      - -p
+      # Cada item da lista é UM argumento para /usr/bin/samba.sh
+      # -s <definição_do_compartilhamento>
+      - "-s"
+      - "SKYNET;/mnt/dados;yes;no;yes;suporte,comunicacao;suporte,comunicacao;no"
+      # -p (habilita impressão) – pode remover se não precisar
+      - "-p"
