@@ -1,0 +1,19 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: SKYNET
+    restart: always
+    environment:
+      - TZ=America/Sao_Paulo
+      # Usuários ajustados com os IDs reais do seu terminal:
+      - USER=comunicacao;comunicacao123;1004;1005
+      - USER2=suporte;suporte123;1000;1005
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - /mnt/dados:/mnt/dados
+    command:
+      # Compartilhamento SKYNET com permissão para ambos
+      - -s "SKYNET;/mnt/dados;yes;no;yes;suporte,comunicacao;suporte,comunicacao;no"
+      - -p
